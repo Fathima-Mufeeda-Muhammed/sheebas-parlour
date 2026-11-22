@@ -1,15 +1,14 @@
+
 import { useState } from "react";
 import {
-  Scissors,
   Sparkles,
-  Heart,
-  Hand,
-  Flower2,
-  Gem,
   Star,
   Phone,
   ArrowRight,
   ArrowUpRight,
+  Flower2,
+  Gem,
+  Heart,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -17,7 +16,7 @@ const STYLES = `
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500&display=swap');
 
 .sb-display { font-family: 'Cormorant Garamond', Georgia, serif; }
-.sb-body    { font-family: 'Jost', system-ui, sans-serif; }
+.sb-body { font-family: 'Jost', system-ui, sans-serif; }
 
 .sb-gold-text {
   background: linear-gradient(100deg, #a9791c, #f0d58a 40%, #c89a32 65%, #a9791c);
@@ -30,16 +29,17 @@ const STYLES = `
 
 @keyframes sb-rise {
   from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: none; }
+  to { opacity: 1; transform: none; }
 }
 @keyframes sb-arch {
   from { opacity: 0; clip-path: inset(100% 0 0 0 round 999px 999px 0 0); }
-  to   { opacity: 1; clip-path: inset(0 0 0 0 round 999px 999px 0 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0 round 999px 999px 0 0); }
 }
 @keyframes sb-marquee {
   from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  to { transform: translateX(-50%); }
 }
+
 .sb-hero-copy > * { animation: sb-rise .9s cubic-bezier(.2,.7,.2,1) both; }
 .sb-hero-copy > *:nth-child(2) { animation-delay: .12s; }
 .sb-hero-copy > *:nth-child(3) { animation-delay: .24s; }
@@ -96,101 +96,48 @@ function Ornament({ className = "" }) {
 
 function Services() {
   const specialities = [
-    "Skin Tag / Wart Removal",
-    "Microblading",
-    "Permanent Eyebrow",
+    "Skin Tag Removal",
+    "Microblading (Permanent Eyebrow)",
     "Nail Art",
     "Hydra Facial",
-    "Airbrush Makeup",
-    "Bridal Makeup",
+    "Bridal Make-up",
   ];
 
   const services = [
     {
       icon: <Star size={26} />,
-      title: "Specialist Treatments",
+      title: "Skin Tag Removal",
       description:
-        "Our signature treatments, performed with care and professional skill.",
-      items: [
-        "Skin Tag / Wart Removal",
-        "Microblading",
-        "Permanent Eyebrow",
-        "Hydra Facial",
-        "Nail Art",
-      ],
-    },
-    {
-      icon: <Scissors size={26} />,
-      title: "Hair Styling",
-      description:
-        "Haircuts, blow dry, styling, coloring and professional hair treatments.",
-      items: [
-        "Hair Cut",
-        "Hair Styling",
-        "Hair Coloring",
-        "Hair Spa",
-        "Keratin Treatment",
-      ],
-    },
-    {
-      icon: <Sparkles size={26} />,
-      title: "Facial & Skin Care",
-      description:
-        "Relaxing and refreshing treatments designed for different skin types.",
-      items: [
-        "Classic Facial",
-        "Glow Facial",
-        "Deep Cleansing",
-        "De-tan Treatment",
-        "Skin Care",
-      ],
-    },
-    {
-      icon: <Heart size={26} />,
-      title: "Makeup",
-      description:
-        "Professional makeup services for parties, events and special occasions.",
-      items: [
-        "Party Makeup",
-        "Event Makeup",
-        "Engagement Makeup",
-        "HD Makeup",
-        "Airbrush Makeup",
-        "Reception Makeup",
-      ],
-    },
-    {
-      icon: <Gem size={26} />,
-      title: "Bridal Beauty",
-      description:
-        "Complete bridal beauty packages for your most important day.",
-      items: [
-        "Bridal Makeup",
-        "Bridal Hair",
-        "Engagement Look",
-        "Reception Look",
-        "Bridal Package",
-      ],
-    },
-    {
-      icon: <Hand size={26} />,
-      title: "Nail Care",
-      description:
-        "Professional manicure and pedicure treatments for beautiful hands and feet.",
-      items: ["Manicure", "Pedicure", "Nail Care", "Nail Art", "Spa Pedicure"],
+        "A specialist beauty treatment focused on skin tag removal, with care and attention.",
+      items: ["Skin Tag Removal"],
     },
     {
       icon: <Flower2 size={26} />,
-      title: "Body Care",
+      title: "Microblading",
       description:
-        "Relaxing body treatments designed to refresh and rejuvenate.",
-      items: [
-        "Body Spa",
-        "Body Polishing",
-        "Relaxation Treatment",
-        "Body Care",
-        "Wellness Treatments",
-      ],
+        "Permanent eyebrow enhancement designed to give your brows a defined and polished look.",
+      items: ["Microblading", "Permanent Eyebrow"],
+    },
+    {
+      icon: <Gem size={26} />,
+      title: "Nail Art",
+      description:
+        "Creative nail art to add a beautiful finishing touch to your personal style.",
+      items: ["Nail Art"],
+    },
+    {
+      icon: <Sparkles size={26} />,
+      title: "Hydra Facial",
+      description:
+        "A refreshing facial treatment designed to leave your skin feeling clean and hydrated.",
+      items: ["Hydra Facial"],
+    },
+    {
+      icon: <Heart size={26} />,
+      title: "Bridal Make-up",
+      description:
+        "Beautiful bridal makeup for your special day, with attention to your preferred look.",
+      items: ["Bridal Make-up"],
     },
   ];
 
@@ -198,7 +145,7 @@ function Services() {
     <div className="sb-body bg-[#fbf7ef] text-[#1c1712]">
       <style>{STYLES}</style>
 
-      {/* ================= PAGE HEADER (with image) ================= */}
+      {/* PAGE HEADER */}
       <section className="relative overflow-hidden bg-[#1c1712]">
         <div
           aria-hidden="true"
@@ -254,7 +201,7 @@ function Services() {
             <div className="sb-arch relative rounded-t-full overflow-hidden aspect-[4/5] shadow-2xl shadow-black/50">
               <PhotoWithFallback
                 src={HERO_IMAGE}
-                alt="Beauty salon and services"
+                alt="Beauty salon and facial treatment"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
@@ -265,14 +212,14 @@ function Services() {
                 Our Specialities
               </p>
               <p className="text-xs text-stone-500 mt-0.5">
-                Skin, brows, nails &amp; makeup
+                Skin, brows, nails &amp; bridal makeup
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ================= SPECIALIST IN (marquee) ================= */}
+      {/* SPECIALIST MARQUEE */}
       <section
         aria-label="Specialist in"
         className="sb-marquee bg-gradient-to-r from-[#9c731c] via-[#d2a640] to-[#9c731c] text-[#1c1712] overflow-hidden"
@@ -301,14 +248,17 @@ function Services() {
         </div>
       </section>
 
-      {/* ================= MENU ================= */}
+      {/* SERVICES MENU */}
       <section className="py-20 lg:py-28">
         <div className="max-w-5xl mx-auto px-5 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <Ornament className="justify-center mb-6" />
             <h2 className="sb-display text-4xl md:text-5xl font-semibold leading-[1.1]">
-              Our complete beauty menu
+              Our beauty services
             </h2>
+            <p className="mt-5 text-stone-600 font-light leading-7">
+              Explore the specialist services available at Sheeba's Beauty Care.
+            </p>
           </div>
 
           <div className="divide-y divide-[#b8892b]/30 border-y border-[#b8892b]/30">
@@ -347,7 +297,7 @@ function Services() {
         </div>
       </section>
 
-      {/* ================= CTA ================= */}
+      {/* CTA */}
       <section className="relative overflow-hidden bg-[#1c1712] text-[#fbf7ef] py-20 lg:py-28">
         <div
           aria-hidden="true"
@@ -359,8 +309,7 @@ function Services() {
             Not sure which service to choose?
           </h2>
           <p className="mt-6 text-stone-300 font-light leading-8 max-w-xl mx-auto">
-            Call us and we will help you pick the right treatment for your skin,
-            hair or occasion.
+            Call us for more information about our beauty services and bookings.
           </p>
 
           <div className="flex flex-wrap justify-center gap-4 mt-9">
